@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading - Toyota Supra A90</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/public/css/loading.css">
+</head>
+<body>
+    <div class="loading-container">
+        <div class="road">
+            <div class="road-markings"></div>
+            <div class="car-container">
+                <div class="car">
+                    <div class="car-body"></div>
+                    <div class="car-top"></div>
+                    <div class="car-window"></div>
+                    <div class="wheel wheel-front wheel-spin"></div>
+                    <div class="wheel wheel-back wheel-spin"></div>
+                    <div class="exhaust"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="percentage" id="percentage">0%</div>
+        </div>
+        
+        <div class="loading-text">Carregando experiência Supra A90</div>
+    </div>
+
+    <div class="particles" id="particles"></div>
+
+    <script>
+        // Simulação de carregamento
+        let progress = 0;
+        const progressFill = document.getElementById('progressFill');
+        const percentage = document.getElementById('percentage');
+        const particlesContainer = document.getElementById('particles');
+        
+        // Criar partículas de fundo
+        function createParticles() {
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Simular progresso de carregamento
+        function simulateLoading() {
+            const interval = setInterval(() => {
+                progress += Math.random() * 5;
+                
+                if (progress > 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    // Redirecionar após carregamento completo
+                    setTimeout(() => {
+                        window.location.href = '/app/views/dashboard.php';
+                    }, 1000);
+                }
+                
+                progressFill.style.width = progress + '%';
+                percentage.textContent = Math.floor(progress) + '%';
+                
+                // Aumentar velocidade conforme progride
+                if (progress > 80) {
+                    progress += 0.5;
+                }
+                
+            }, 150);
+        }
+        
+        // Iniciar quando a página carregar
+        window.addEventListener('load', () => {
+            createParticles();
+            setTimeout(simulateLoading, 500);
+        });
+        
+        // Efeito de teclas para pular loading (apenas para desenvolvimento)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

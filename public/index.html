@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toyota Supra A90 Final Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/public/css/style.css">
+    <link rel="stylesheet" href="/public/css/login.css">
+</head>
+<body>
+  
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">Supra A90</a>  
+        <button id="muteBtn">🔊 Ligar som</button>
+
+<!-- Áudio de fundo -->
+<audio id="bgMusic" loop>
+  <source src="/audio/fundomusic.mp3" type="audio/mpeg">
+  Seu navegador não suporta o áudio.
+</audio>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#" id="login-link">Login</a>
+            <a href="#" id="register-link">Cadastro</a>
+        </div>
+    </nav>
+
+    <!-- Banner com Vídeo -->
+    <section class="video-banner" id="home">
+        <video autoplay muted loop>
+            <source src="/public/videos/videoplayback.mp4" type="video/mp4">
+            Seu navegador não suporta vídeos HTML5.
+        </video>
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+            <h1>Final Edition</h1>
+            <p>A última expressão de uma lenda automotiva</p>
+        </div>
+        <div class="scroll-indicator">Scroll</div>
+    </section>
+
+    <!-- Cards com Frases -->
+    <section class="cards-section">
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-gem"></i></div>
+                <h3>Exclusividade</h3>
+                <p>Produção limitada a apenas 500 unidades em todo o mundo, cada uma com numeração única e certificado de autenticidade.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <h3>Performance</h3>
+                <p>Motor 3.0L twin-turbo de 382 cavalos, aceleração de 0 a 100 km/h em 4.1 segundos e velocidade máxima de 250 km/h.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-palette"></i></div>
+                <h3>Design</h3>
+                <p>Linhas agressivas, aerodinâmica aprimorada e detalhes exclusivos que celebram o legado do Supra.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção do Veículo -->
+    <section class="vehicle-section">
+        <div class="vehicle-container">
+            <div class="vehicle-content">
+                <h2>Toyota Supra A90</h2>
+                <p>O Supra A90 Final Edition representa o ápice da engenharia Toyota, combinando décadas de experiência em performance com design contemporâneo e tecnologia de ponta.</p>
+                <ul class="specs-list">
+                    <li>Motor 3.0L twin-turbo de 6 cilindros em linha</li>
+                    <li>Transmissão automática de 8 velocidades com paddle shifters</li>
+                    <li>Suspensão esportiva adaptativa</li>
+                    <li>Freios Brembo de alto desempenho</li>
+                    <li>Interior em couro premium com acabamentos em fibra de carbono</li>
+                </ul>
+                <a href="#" class="cta-button">Solicitar Catálogo</a>
+            </div>
+            <div class="vehicle-image">
+                <img src="/public/img/supra.webp">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Toyota Supra</div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contato">Contato</a>
+                <a href="#privacidade">Privacidade</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Toyota Supra A90 Final Edition. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+    <!-- Modal de Login -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-logo">Acesso Exclusivo</div>
+            <form id="login-form" action="/app/controllers/login.php" method="POST">
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="submit-btn">Entrar</button>
+                <div class="form-footer">
+                    Não tem uma conta? <a href="#" id="switch-to-register">Cadastre-se</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Cadastro -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-logo">Cadastro Exclusivo</div>
+            <form id="register-form" action="/app/controllers/cadastro.php" method="POST">
+                <div class="form-group">
+                    <label for="fullname">Nome Completo</label>
+                    <input type="text"  name="fullname" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">E-mail</label>
+                    <input type="email"  name="reg_email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Senha</label>
+                    <input type="password" name="reg_password" required>
+                </div>
+               
+                <button type="submit" class="submit-btn">Cadastrar</button>
+                <div class="form-footer">
+                    Já tem uma conta? <a href="#" id="switch-to-login">Faça login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/public/js/login.js"> </script>   
+
+    <script src="/public/js/script.js">
+       
+    </script>
+</body>
+</html>
